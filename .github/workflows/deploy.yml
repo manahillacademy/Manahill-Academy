@@ -1,0 +1,46 @@
+name: Deploy Academy to Cloudflare
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Prepare website
+        run: |
+          mkdir -p public
+          cp index.html public/index.html
+
+      - name: Create Cloudflare Pages project
+        run: |
+          if ! npx wrangler@4 pages project list | grep -Fq 'manahil-academy'; then
+            npx wrangler@4 pages project create manahil-academy --production-branch=main
+          fi
+
+      - name: Deploy website
+        run: |
+          npx wrangler@4 pages deploy public --project-name=manahil-academy --branch=main
