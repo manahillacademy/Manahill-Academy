@@ -37,10 +37,10 @@ jobs:
 
       - name: Create Cloudflare Pages project
         run: |
-          if ! npx wrangler@4 pages project list | grep -Fq 'manahil-academy'; then
-            npx wrangler@4 pages project create manahil-academy --production-branch=main
+          if ! npx wrangler@4 pages project list | grep -Fq 'manahill-academy'; then
+            npx wrangler@4 pages project create manahill-academy --production-branch=main
           fi
 
       - name: Deploy website
         run: |
-          npx wrangler@4 pages deploy public --project-name=manahil-academy --branch=main
+          npx wrangler@4 pages deploy public --project-name=manahill-academy --branch=main
