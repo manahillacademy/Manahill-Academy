@@ -390,4 +390,20 @@ f.addEventListener("focusin",e=>{if(mob.matches)setTimeout(()=>e.target.scrollIn
 <style>@media(max-width:700px){#foot .fl a,#faq summary,#cpage .cp-in>p a,#pricing .pw>p a,.priv a{display:inline-block;min-height:44px;line-height:44px}#faq summary{display:list-item}#foot .fl{gap:0 1.2rem}#teaser .go,.cta a,#trial-home .go,#see,#mc a,.mid a{min-height:48px;line-height:24px;box-sizing:border-box;padding-top:12px!important;padding-bottom:12px!important}#pricing .go{min-height:48px}}</style>
 <style>@media(min-width:701px) and (max-width:1000px){#pricing #plans{grid-template-columns:1fr 1fr}}</style>
 <style>@media(min-width:701px){#home h1:after{display:none}#home h1 .ref{position:relative;overflow:visible}#home h1 .ref:before,#home h1 .ref:after{content:"";position:absolute;top:58%;width:4rem;height:3px;background:#cba24f}#home h1 .ref:before{right:calc(100% + 1.2rem)}#home h1 .ref:after{left:calc(100% + 1.2rem)}}</style>
+<script>
+document.addEventListener("click", function (e) {
+  var link = e.target.closest('a[href^="mailto:"]');
+  if (!link) return;
+  var email = "Manahillacademy@gmail.com";
+  if (navigator.clipboard) navigator.clipboard.writeText(email).catch(function () {});
+  if (matchMedia("(pointer: fine)").matches) {
+    e.preventDefault();
+    window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + email, "_blank", "noopener");
+  } else {
+    setTimeout(function () {
+      if (!document.hidden) alert("Email us at: " + email);
+    }, 1500);
+  }
+});
+</script>
 </body></html>
